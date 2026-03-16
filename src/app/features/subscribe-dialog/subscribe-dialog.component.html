@@ -1,0 +1,42 @@
+@if (visible && fund) {
+  <div class="dialog-backdrop">
+    <section class="dialog card">
+      <header>
+        <div>
+          <span class="label">Suscripción</span>
+          <h2>{{ fund.name }}</h2>
+        </div>
+        <button type="button" class="icon-button" (click)="close.emit()">×</button>
+      </header>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>
+          Monto a invertir
+          <input type="number" formControlName="amount" [min]="fund.minimumAmount">
+        </label>
+        <p class="helper">Monto mínimo: {{ fund.minimumAmount | currency:'COP':'symbol':'1.0-0':'es-CO' }}</p>
+        @if (form.controls.amount.touched && form.controls.amount.invalid) {
+          <p class="error-text">
+            Ingresa un valor igual o superior al monto mínimo del fondo.
+          </p>
+        }
+        <fieldset>
+          <legend>Método de notificación</legend>
+          <label class="option">
+            <input type="radio" value="email" formControlName="notificationMethod">
+            <span>Email</span>
+          </label>
+          <label class="option">
+            <input type="radio" value="sms" formControlName="notificationMethod">
+            <span>SMS</span>
+          </label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="secondary-action" (click)="close.emit()">Cerrar</button>
+          <button type="submit" class="primary-action" [disabled]="loading">
+            {{ loading ? 'Procesando...' : 'Confirmar suscripción' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

@@ -1,0 +1,28 @@
+<article class="card fund-card">
+  <div class="fund-card__header">
+    <span class="badge primary">{{ fund.category }}</span>
+    @if (position) {
+      <span class="badge success">Activo</span>
+    }
+  </div>
+
+  <h3>{{ fund.name }}</h3>
+
+  <dl>
+    <div>
+      <dt>Monto mínimo</dt>
+      <dd>{{ fund.minimumAmount | currency:'COP':'symbol':'1.0-0':'es-CO' }}</dd>
+    </div>
+    <div>
+      <dt>Saldo invertido</dt>
+      <dd>{{ (position?.amount ?? 0) | currency:'COP':'symbol':'1.0-0':'es-CO' }}</dd>
+    </div>
+  </dl>
+
+  <div class="fund-card__actions">
+    <button class="primary-action" type="button" (click)="subscribe.emit()">Suscribirse</button>
+    <button class="secondary-action" type="button" [disabled]="!position" (click)="cancel.emit()">
+      Cancelar
+    </button>
+  </div>
+</article>

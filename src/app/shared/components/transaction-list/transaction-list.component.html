@@ -1,0 +1,38 @@
+<section class="card transaction-card">
+  <div class="transaction-header">
+    <div>
+      <span class="label">Historial</span>
+      <h2>Movimientos recientes</h2>
+    </div>
+  </div>
+
+  @if (transactions.length === 0) {
+    <div class="empty-state">
+      Aún no hay transacciones registradas.
+    </div>
+  }
+
+  @if (transactions.length > 0) {
+    <ul>
+      @for (transaction of transactions; track transaction) {
+        <li>
+          <div>
+            <strong>{{ transaction.fundName }}</strong>
+            <span>
+              {{ transaction.type === 'SUBSCRIPTION' ? 'Suscripción' : 'Cancelación' }}
+              @if (transaction.notificationMethod) {
+                · {{ transaction.notificationMethod === 'email' ? 'Email' : 'SMS' }}
+              }
+            </span>
+          </div>
+          <div>
+            <strong [class.danger]="transaction.type === 'SUBSCRIPTION'" [class.success]="transaction.type === 'CANCELLATION'">
+              {{ transaction.type === 'SUBSCRIPTION' ? '-' : '+' }}{{ transaction.amount | currency:'COP':'symbol':'1.0-0':'es-CO' }}
+            </strong>
+            <span>{{ transaction.date | date:'medium':'':'es-CO' }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

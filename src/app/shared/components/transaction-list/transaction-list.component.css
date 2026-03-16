@@ -1,0 +1,62 @@
+.transaction-card {
+  padding: 1.5rem;
+}
+
+.transaction-header {
+  margin-bottom: 1rem;
+}
+
+.transaction-header h2 {
+  margin: 0.35rem 0 0;
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+li span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+li > div:last-child {
+  text-align: right;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.success {
+  color: var(--success);
+}
+
+@media (max-width: 640px) {
+  li {
+    grid-template-columns: 1fr;
+  }
+
+  li > div:last-child {
+    text-align: left;
+  }
+}

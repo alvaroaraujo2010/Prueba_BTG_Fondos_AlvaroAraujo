@@ -1,0 +1,66 @@
+<div class="shell">
+  <header class="hero">
+    <div>
+      <span class="badge primary">Prueba técnica BTG</span>
+      <h1>Gestión de fondos para cliente único</h1>
+      <p>
+        Consulta fondos FPV y FIC, vincúlate si cumples con el monto mínimo, cancela participaciones y revisa el historial de transacciones.
+      </p>
+    </div>
+  </header>
+
+  @if (feedbackMessage) {
+    <section class="status-banner">
+      <span class="badge" [ngClass]="feedbackType === 'success' ? 'success' : 'danger'">
+        {{ feedbackType === 'success' ? 'Proceso exitoso' : 'Validación' }}
+      </span>
+      <p>{{ feedbackMessage }}</p>
+    </section>
+  }
+
+  <app-balance-card
+    [balance]="(balance$ | async) ?? 0"
+    [invested]="(investedTotal$ | async) ?? 0">
+  </app-balance-card>
+
+  <section class="content-grid">
+    <article>
+      <div class="section-header">
+        <div>
+          <span class="label">Fondos disponibles</span>
+          <h2>Selecciona un fondo</h2>
+        </div>
+      </div>
+
+      @if (fundsLoading$ | async) {
+        <div class="loading">Cargando fondos...</div>
+      }
+      @if ((fundsError$ | async); as error) {
+        <div class="empty-state">{{ error }}</div>
+      }
+
+      @if (!(fundsLoading$ | async)) {
+        <div class="fund-grid">
+          @for (card of fundCards$ | async; track card) {
+            <app-fund-card
+              [fund]="card.fund"
+              [position]="card.position"
+              (subscribe)="openSubscription(card.fund)"
+              (cancel)="card.position && cancelPosition(card.position)">
+            </app-fund-card>
+          }
+        </div>
+      }
+    </article>
+
+    <app-transaction-list [transactions]="(transactions$ | async) ?? []"></app-transaction-list>
+  </section>
+</div>
+
+<app-subscribe-dialog
+  [visible]="showSubscriptionDialog"
+  [fund]="selectedFund"
+  [loading]="(transactionLoading$ | async) ?? false"
+  (close)="closeDialog()"
+  (confirm)="confirmSubscription($event)">
+</app-subscribe-dialog>
